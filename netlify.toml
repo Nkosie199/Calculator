@@ -12,7 +12,7 @@
   for = "/*"
   [headers.values]
     X-Content-Type-Options = "nosniff"
-    X-Frame-Options = "DENY"
+    Content-Security-Policy = "frame-ancestors 'self' https://mynger.com https://www.mynger.com"
     Referrer-Policy = "strict-origin-when-cross-origin"
 
 [[headers]]
