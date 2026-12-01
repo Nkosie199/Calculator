@@ -29,6 +29,7 @@ npm run typecheck   # typecheck only, no build
 
 Static site, deploys to Netlify from `dist/` (see `netlify.toml`). No serverless functions, no
 backend, nothing to configure beyond the build command and publish directory.
+Its headers let only mynger.com show the calculator in a frame (on Mynger's Apps page).
 
 ## Status
 
