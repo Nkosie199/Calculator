@@ -6,41 +6,46 @@ DeepDiary and the summary is posted to the "Calculator CEO Office" Converse room
 
 ## What the app is
 
-**Join Calculator so that you can solve any maths instantly and offline, and earn COA by solving
-other people's maths bounties.**
+**Join Calculator so that you can solve any maths instantly and offline, and earn Mynger
+credit by solving other people's maths bounties.**
 
 Live state on 2026-10-26: https://calculator.mynger.com returns 200 on Netlify (free tier; no
 Netlify charges in the financial statements). The GA4 tag merged on 11 October is not deployed yet
 (task 226). The spec (`docs/CALCULATOR-2.0-SPEC.md`) keeps it static, offline, deterministic, with
 no login, server, ads or default telemetry. No CI.
 
-## Group money rules (Board, 2026-10-26)
+## Group money rules (Board, 2026-10-26; updated by the owner, 2026-11-16)
 
 1. Every app must be profitable on its own costs, as if it ran alone.
-2. The 10% withdrawal fee belongs to the app that made the sale.
+2. Every sale between users pays a **10% platform fee at the point of sale** (owner, 2026-11-15): 9 points are the
+   selling app's revenue and 1 point is myWallet's. The seller gets 90% as Mynger credit. Withdrawals are off for
+   good, so nothing is earned "at withdrawal".
 3. Every revenue generator has its own entry in OpenBank's money-movement table.
-4. All money moves through BlockBank/OpenBank. Users spend only COA inside the apps.
+4. Users pay in Mynger credit, shown in rand (R1 of credit per R1 paid), bought on myWallet (formerly BlockBank).
+   Credit is never cash and is never sent between users: it only buys what Mynger lists (OpenBank
+   `docs/PAYMENT_LEGAL_REVIEW.md`, section 10).
 
 ## Revenue model (approved): math bounties
 
 Guest mode stays exactly as it is. Signing in with Mynger is only needed for bounties.
 
-1. A signed-in user posts a problem with a COA bounty (**minimum R100**, configurable), a deadline
-   and the correct answer, which stays hidden. The COA is held in escrow (`calculator/BOUNTY_HOLD`),
+1. A signed-in user posts a problem with a bounty in Mynger credit (**minimum R100**, configurable), a deadline
+   and the correct answer, which stays hidden. The credit is held in escrow (`calculator/BOUNTY_HOLD`),
    on the same pattern as Luckybird's hosted-session escrow.
 2. Solvers submit answers, hidden from everyone until the deadline.
 3. At the deadline the answer is revealed. Calculator's deterministic engine checks submissions
    for mathematical equivalence (`1/2`, `0.5` and `2/4` all count), and the first correct one wins
-   automatically (`calculator/BOUNTY_PAYOUT`). If nobody is right, the poster is refunded
-   (`calculator/BOUNTY_REFUND`).
+   automatically (`calculator/BOUNTY_PAYOUT`). If nobody is right, the poster gets the full bounty
+   back as credit, with no fee (`calculator/BOUNTY_REFUND`).
 4. Users rate the revealed answer, building poster reputation and flagging bad answer keys.
 
 **Board UI:** styled like the EA FC Ultimate Team transfer market. Each bounty is a card with the
 problem, the bounty and the time left. The list is sorted by ending soonest by default and can be
 re-sorted by bounty size or newest.
 
-Winners keep 100%; Calculator earns 10% when they withdraw. The draft's donations link, Pro
-licence, embed licences, sponsored pages and app-store wrapper are dropped.
+A solved bounty is a sale of the solver's listed service, so the platform fee is taken when it pays out. On a R100
+bounty the winner gets R90 in credit, Calculator R9 and myWallet R1. The draft's donations link, Pro licence, embed
+licences, sponsored pages and app-store wrapper are dropped.
 
 **Spec change:** `CALCULATOR-2.0-SPEC.md` gains one exception to "no server", for signed-in
 bounties only. Guest mode keeps every original constraint.
@@ -60,7 +65,7 @@ bounties only. Guest mode keeps every original constraint.
 
 Netlify stays: the guest calculator is still static, and moving it would add cost for no gain.
 
-**Break-even:** about 97 minimum-size (R100) bounties a month, or fewer large ones.
+**Break-even:** about R10,800/month of solved bounties (Calculator's 9%): 108 at the R100 minimum, or fewer large ones.
 
 ## Timeline
 
@@ -89,7 +94,7 @@ back to back. Dates are re-baselined as work lands.
 | Jan 13 | Posting and solving flow | 1 |
 | Jan 14 | Answer rating | 1 |
 
-Bounties go public with BlockBank's public-money launch (2027-03-01).
+Bounties go public with myWallet's public-money launch (2027-03-01).
 
 ## Marketing (cash budget R0)
 
@@ -100,5 +105,7 @@ referral codes.
 
 - A wrong answer key from a poster: ratings flag it, and repeat offenders can be limited.
 - Answers must stay hidden server-side until the deadline.
-- BlockBank's public-money launch gates bounties.
+- myWallet's public-money launch gates bounties.
+- Bounties are not yet among the sales OpenBank's legal review covers (section 10). It must cover them, including
+  holding the credit until the deadline, before the build starts.
 - One agent: any blocked ticket delays every ticket after it.
